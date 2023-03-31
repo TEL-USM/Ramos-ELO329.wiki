@@ -55,3 +55,14 @@ En este ejemplo, ``Animal`` es una interfaz que define un método ``sonido``. La
 * Las interfaces son una herramienta poderosa para la programación orientada a objetos, ya que permiten la creación de código que se puede usar con diferentes implementaciones de una interfaz.
 * Las interfaces pueden utilizarse para crear clases genéricas que se pueden reutilizar en diferentes proyectos.
 * Las interfaces permiten la implementación de múltiples herencias.
+
+## Diferencia entre interfaz y clase abstracta
+La principal diferencia entre una clase abstracta y una interfaz radica en su implementación. Una clase abstracta puede contener métodos implementados o sin implementar y también puede contener variables miembro, mientras que una interfaz sólo puede contener métodos sin implementar y constantes.
+
+Otras diferencias incluyen:
+
+* Una clase abstracta puede tener constructores, una interfaz no.
+* Una clase puede extender sólo una clase abstracta, pero puede implementar varias interfaces.
+* Una clase abstracta puede proporcionar una funcionalidad predeterminada, pero una interfaz no.
+
+En general, se utiliza una clase abstracta cuando se desea proporcionar una base común para un conjunto de clases relacionadas, y se utiliza una interfaz cuando se desea definir un conjunto común de métodos que pueden ser implementados por varias clases no relacionadas.
