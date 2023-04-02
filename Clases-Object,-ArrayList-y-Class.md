@@ -36,6 +36,8 @@ Otra clase útil es la clase ``Class``, que representa una clase en tiempo de ej
 
 Por ejemplo:
 ```java
+import java.lang.reflect.Method;
+
 class Persona {
     private String nombre;
     private int edad;
