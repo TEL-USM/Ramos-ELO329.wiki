@@ -152,3 +152,127 @@ public class Ejemplo {
 ```
   
 </details>
+
+----
+# Ejercicio propiedades y vinculos
+Se desea implementar una aplicación que cuente con 2 inputs de texto y una label que muestre ambos textos concatenados, dicho texto debe actualizarse a tiempo real utilizando solamente propiedades y vinculos
+<details>
+  <summary>Solución</summary>
+  
+```java
+import javafx.application.Application;
+import javafx.beans.property.SimpleStringProperty;
+import javafx.beans.property.StringProperty;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
+import javafx.scene.Scene;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
+import javafx.scene.layout.GridPane;
+import javafx.stage.Stage;
+
+public class Main extends Application {
+
+    @Override
+    public void start(Stage primaryStage) throws Exception {
+        GridPane grid = new GridPane();
+        grid.setAlignment(Pos.CENTER);
+        grid.setHgap(10);
+        grid.setVgap(10);
+        grid.setPadding(new Insets(25, 25, 25, 25));
+
+        StringProperty a = new SimpleStringProperty();
+        StringProperty b = new SimpleStringProperty();
+
+        Label al = new Label("A:");
+        TextField af = new TextField();
+        Label bl = new Label("B:");
+        TextField bf = new TextField();
+        Label suma = new Label("A+B:");
+        Label sumal = new Label();
+
+        a.bind(af.textProperty());
+        b.bind(bf.textProperty());
+
+        sumal.textProperty().bind(a.concat(b));
+
+        grid.add(al, 0, 0);
+        grid.add(af, 1, 0);
+        grid.add(bl, 0, 1);
+        grid.add(bf, 1, 1);
+        grid.add(suma, 0, 2);
+        grid.add(sumal, 1, 2);
+
+        Scene scene = new Scene(grid, 300, 200);
+
+        primaryStage.setTitle("CONCATENADOR");
+        primaryStage.setScene(scene);
+        primaryStage.show();
+    }
+
+    public static void main(String[] args) {
+        launch(args);
+    }
+}
+
+```
+  
+</details>
+
+----
+# Ejercicio eventos teclado y ratón
+Se desea una aplicación que al hacer click en la ventana dibuje un circulo en la posición del ratón. Cuando el usuario presione una tecla el color del "lapiz" cambiara, si presiona A sera ``amarillo``, B ``azul`` y cualquier otra ``negro``
+
+<details>
+  <summary>Solución</summary>
+  
+```java
+import javafx.application.Application;
+import javafx.event.EventHandler;
+import javafx.scene.Scene;
+import javafx.scene.control.Label;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.Pane;
+import javafx.scene.paint.Color;
+import javafx.scene.shape.Circle;
+import javafx.stage.Stage;
+
+public class Main extends Application {
+
+    private Color c;
+    @Override
+    public void start(Stage primaryStage) throws Exception {
+        Pane root = new Pane();
+        Label label = new Label("Haz clic en la ventana");
+        root.getChildren().add(label);
+
+        Scene scene = new Scene(root, 200, 200);
+
+        this.c = Color.BLACK;
+
+        scene.setOnMouseClicked(new EventHandler<MouseEvent>() {
+            @Override
+            public void handle(MouseEvent event) {
+                root.getChildren().add(new Circle(event.getX(),event.getY(),5, c));
+            }
+        });
+
+        scene.setOnKeyPressed(event ->{
+            if(event.getCode() == KeyCode.A) c = Color.YELLOW;
+            else if(event.getCode() == KeyCode.B) c = Color.BLUE;
+            else c = Color.BLACK;
+        });
+
+        primaryStage.setScene(scene);
+        primaryStage.show();
+    }
+
+    public static void main(String[] args) {
+        launch(args);
+    }
+}
+
+```
+  
+</details>
