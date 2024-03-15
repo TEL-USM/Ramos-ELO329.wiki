@@ -2,11 +2,11 @@
 
 Configurar Nombre de Github
 ```ssh
-     git config --global user.name "dasdo"
+     git config --global user.name "elo329"
 ```
 Configurar Email de Github
 ```ssh	
-     git config --global user.email dasdo1@gmail.com
+     git config --global user.email elo329@usm.cl
 ```
 Comprobar Configuraciones Actuales
 ```ssh
