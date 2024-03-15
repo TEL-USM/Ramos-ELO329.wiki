@@ -80,3 +80,10 @@ Mostrar los cambios realizados a un archivo
 ```ssh
 	git diff
 ```
+
+## Recomendaciones
+1. Mantenga una comunicación constante con su equipo de trabajo, esto permitirá y agilizará el desarrollo de sus proyectos.
+2. Pónganse de acuerdo con su equipo para trabajar en distintos archivos o en distintas partes del mismo. Si trabajan en un mismo archivo, podrían experimentar conflictos a la hora de subir o bajar cambios del repositorio de github.
+3. Hagan commits o compromisos constantemente (git commit), comentando los cambios que hagan. Los commits deberían partir siempre con alguna de las siguientes palabras: Agrega/Modifica/Arregla/Remueve.
+4. Suban los cambios a github (git push origin master/main) constantemente, esto hará que, si se presenta un conflicto en su código, lo detecten y resuelvan rápidamente, perdiendo menos tiempo solucionando los conflictos o, en el peor de los casos, reescribiendo el código.
+5. Bajen los cambios hechos por sus compañeros (git pull) inmediatamente después de subir sus propios cambios, esto permitirá que su repositorio local esté actualizado y hará que los conflictos en el código sean menos frecuentes (o no ocurran).
