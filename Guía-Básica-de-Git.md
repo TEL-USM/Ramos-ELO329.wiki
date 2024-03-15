@@ -60,7 +60,7 @@ Subir un tag
      git push --tags
 ```
 
-## Revisar historial de versiones | GIT LOG
+## Revisando el historial de versiones del proyecto | GIT LOG
 
 Mostrar el historial de versiones
 ```ssh
@@ -70,14 +70,13 @@ Mostrar el historial de versiones resumido
 ```ssh
 	git log --oneline --stat
 ```
-Mostrar un gráfico del historial de versiones
+Mostrar un gráfico del historial de versiones resumido
 ```ssh
 	git log --oneline --graph
 ```
 
-## GIT DIFF
-Muestra los cambios realizados a un archivo
+## Revisando los cambios hechos en un archivo desde el último commit| GIT DIFF
+Mostrar los cambios realizados a un archivo
 ```ssh
 	git diff
-	git diff --staged
 ```
